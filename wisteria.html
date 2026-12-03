@@ -6,8 +6,14 @@
 <style>
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#0a0b21;color:#eeebff}main,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}main{overflow:hidden;touch-action:none}button{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:40px;height:40px;border:1px solid #d9d0ff42;border-radius:50%;background:#100d2399;color:inherit;cursor:pointer;display:grid;place-items:center}button:focus-visible{outline:2px solid #f7e6aa;outline-offset:4px}button svg{width:14px;height:14px;fill:currentColor}button .play,#motion[data-paused=true] .pause{display:none}#motion[data-paused=true] .play{display:block}
 </style>
+<link rel="stylesheet" href="./flower-picker.css">
 </head>
-<body><main aria-label="Moonlit wisteria garden. Move your pointer or drag to look around."><canvas id="sky" aria-hidden="true"></canvas><canvas id="garden" role="img" aria-label="Violet wisteria blossoms hanging from a twisting branch above moonlit mountains"></canvas><button id="motion" type="button" aria-keyshortcuts="Space" title="Pause animation (Space)" aria-label="Pause animation"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="play" d="M5 2l13 8-13 8z"/></svg></button></main>
+<body>
+<nav class="flower-picker" aria-label="Choose a flower">
+  <a href="./wisteria.html" style="--petal: #dfd2ff" aria-current="page">Wisteria</a>
+  <a href="./coral.html" style="--petal: #ffcabd">Coral Bloom</a>
+</nav>
+<main aria-label="Moonlit wisteria garden. Move your pointer or drag to look around."><canvas id="sky" aria-hidden="true"></canvas><canvas id="garden" role="img" aria-label="Violet wisteria blossoms hanging from a twisting branch above moonlit mountains"></canvas><button id="motion" type="button" aria-keyshortcuts="Space" title="Pause animation (Space)" aria-label="Pause animation"><svg aria-hidden="true" viewBox="0 0 20 20"><path class="pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="play" d="M5 2l13 8-13 8z"/></svg></button></main>
 <script>
 'use strict';
 // All geometry, colors and scenery are generated locally, with a repeatable seed.
