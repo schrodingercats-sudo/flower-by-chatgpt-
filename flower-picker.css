@@ -1,41 +1,77 @@
-/* Place gallery navigation opposite each scene's pause control. */
-.flower-picker {
+* { box-sizing: border-box; }
+html, body, main, .scene, canvas { width: 100%; height: 100%; margin: 0; }
+html, body, main { overflow: hidden; background: #10121d; }
+main, .scene, canvas { position: absolute; inset: 0; }
+.scene { overflow: hidden; touch-action: none; pointer-events: none; }
+canvas { display: block; }
+#wisteria { z-index: 1; background: #0a0b21; transition: opacity .76s cubic-bezier(.4,0,.2,1); }
+#coral { background: #344634; }
+html[data-flower="coral"] #wisteria { opacity: 0; }
+html[data-flower="coral"] #coral,
+html[data-flower="wisteria"] #wisteria { pointer-events: auto; }
+
+.flower-picker, #motion {
   position: fixed;
-  z-index: 2;
-  left: max(14px, env(safe-area-inset-left));
+  z-index: 4;
   bottom: max(14px, env(safe-area-inset-bottom));
+  border: 1px solid #ffffff40;
+  background: #181622ed;
+  color: #fbf7ff;
+  box-shadow: 0 4px 18px #100b1c40;
+}
+.flower-picker {
+  left: max(14px, env(safe-area-inset-left));
   max-width: calc(100% - 88px - env(safe-area-inset-left) - env(safe-area-inset-right));
-  box-sizing: border-box;
-  display: flex;
-  gap: 2px;
   padding: 4px;
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: 18px;
-  background: #1b1925ed;
-  box-shadow: 0 3px 15px #0003;
-  font: 500 .9375rem/1.2 system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  isolation: isolate;
+  border-radius: 100px;
+  font: 600 .9375rem/1.16 system-ui, sans-serif;
 }
+.flower-picker::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 8px) / 2);
+  border-radius: inherit;
+  background-color: #dfd2ff;
+  box-shadow: inset 0 1px 0 #ffffffa6, 0 2px 6px #0003;
+  transition: transform .48s cubic-bezier(.22,1,.3,1), background-color .48s;
+}
+html[data-flower="coral"] .flower-picker::before { transform: translateX(100%); background-color: #ffcabd; }
 .flower-picker a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  min-width: 0;
+  display: grid; place-items: center; min-height: 44px; min-width: 0;
   padding: 0 clamp(8px, 2vw, 18px);
-  border-radius: 13px;
-  color: #f7f4ff;
-  text-decoration: none;
-  text-align: center;
+  border-radius: inherit; color: inherit; text-align: center; text-decoration: none;
+  transition: color .24s, transform .16s;
 }
-.flower-picker a[aria-current="page"] {
-  color: #282331;
-  background: var(--petal);
-  font-weight: 650;
+.flower-picker a[aria-current] { color: #281d30; }
+.flower-picker a:active { transform: scale(.95); }
+.flower-picker a:focus-visible, #motion:focus-visible { outline: 3px solid #ffdc8e; outline-offset: 2px; }
+#motion {
+  right: max(14px, env(safe-area-inset-right));
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
 }
-.flower-picker a:focus-visible { outline: 3px solid #ffdc8e; outline-offset: 1px; }
-@media (hover: hover) {
-  .flower-picker a:not([aria-current]):hover { background: #ffffff23; }
+#motion svg { width: 15px; fill: currentColor; }
+#motion .play, #motion[data-paused="true"] .pause { display: none; }
+#motion[data-paused="true"] .play { display: block; }
+.butterfly {
+  --wing-light: #fff2e0; --wing-mid: #ad83d0;
+  position: fixed; top: 0; left: 0; z-index: 3;
+  width: clamp(45px, 7vw, 83px); opacity: 0; pointer-events: none;
+  filter: drop-shadow(0 2px 4px #321f3a66);
 }
+html[data-flower="coral"] .butterfly { --wing-mid: #f19d85; }
+.butterfly svg { width: 100%; display: block; overflow: visible; }
+.flying .flap { transform-origin: 0 0; animation: flutter .145s ease-in-out infinite alternate; }
+@keyframes flutter { from { transform: scaleX(.33); } to { transform: scaleX(1); } }
 @media (max-height: 360px) {
-  .flower-picker { bottom: max(6px, env(safe-area-inset-bottom)); }
+  .flower-picker, #motion { bottom: max(6px, env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wisteria, .flower-picker::before, .flower-picker a { transition: opacity .12s; }
+  .butterfly { display: none; }
+  .flower-picker a:active { transform: none; }
 }
