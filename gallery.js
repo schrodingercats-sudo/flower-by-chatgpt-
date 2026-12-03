@@ -8,6 +8,8 @@ const picker = document.querySelector('.flower-picker');
 const motion = document.querySelector('#motion');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const theme = document.querySelector('meta[name="theme-color"]');
+const movePicker = bindGlassPicker(picker, chooseFlower, reducedMotion);
+installPickerOptics(picker);
 let current;
 let flight;
 
@@ -72,6 +74,7 @@ function show(id) {
   const previous = current;
   if (previous) scenes[previous].controller.setActive(false);
   current = id;
+  movePicker(id);
   document.documentElement.dataset.flower = id;
   for (const [name, scene] of Object.entries(scenes)) {
     scene.element.inert = name !== id;
@@ -90,13 +93,16 @@ function show(id) {
 function fromUrl() {
   return /\/coral(?:\.html)?\/?$/.test(location.pathname) ? 'coral' : 'wisteria';
 }
+function chooseFlower(link) {
+  if (current === link.dataset.flower) return;
+  show(link.dataset.flower);
+  if (location.protocol !== 'file:') history.pushState(null, '', link.href);
+}
 picker.addEventListener('click', event => {
   const link = event.target.closest('a[data-flower]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  if (current === link.dataset.flower) return;
-  show(link.dataset.flower);
-  if (location.protocol !== 'file:') history.pushState(null, '', link.href);
+  chooseFlower(link);
 });
 window.addEventListener('popstate', () => show(fromUrl()));
 function toggleMotion() {
